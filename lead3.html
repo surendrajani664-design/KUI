@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Consultation</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#f5f7fb;
+    color:#333;
+}
+
+.hero{
+    background:linear-gradient(135deg,#2563eb,#1e40af);
+    color:white;
+    text-align:center;
+    padding:80px 20px;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    font-size:20px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+.content{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+
+.features{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 5px 25px rgba(0,0,0,.08);
+}
+
+.features h2{
+    margin-bottom:20px;
+}
+
+.features ul{
+    list-style:none;
+}
+
+.features li{
+    margin:15px 0;
+    font-size:18px;
+}
+
+.form-box{
+    background:white;
+    padding:40px;
+    border-radius:15px;
+    box-shadow:0 5px 25px rgba(0,0,0,.08);
+}
+
+.form-box h2{
+    margin-bottom:20px;
+}
+
+input,
+textarea,
+select{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+#message{
+    text-align:center;
+    margin-top:15px;
+    color:green;
+}
+
+.benefits{
+    padding:60px 20px;
+    text-align:center;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+footer{
+    background:#111827;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+@media(max-width:768px){
+    .content{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:34px;
+    }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+    <h1>Get a FREE Consultation</h1>
+    <p>
+        Speak with our experts and discover solutions tailored to your business goals.
+        No obligation. No hidden fees.
+    </p>
+</section>
+
+<div class="container">
+    <div class="content">
+
+        <div class="features">
+            <h2>What You'll Get</h2>
+
+            <ul>
+                <li>✅ 30-Minute Free Consultation</li>
+                <li>✅ Personalized Growth Strategy</li>
+                <li>✅ Expert Recommendations</li>
+                <li>✅ Action Plan for Your Business</li>
+                <li>✅ Free Resource Guide</li>
+            </ul>
+        </div>
+
+        <div class="form-box">
+
+            <h2>Book Your Free Consultation</h2>
+
+            <form id="consultationForm">
+
+                <input
+                type="text"
+                name="name"
+                placeholder="Full Name"
+                required>
+
+                <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                required>
+
+                <input
+                type="tel"
+                name="phone"
+                placeholder="Phone Number"
+                required>
+
+                <select name="service">
+                    <option value="">
+                        Select Consultation Type
+                    </option>
+                    <option>Business Consulting</option>
+                    <option>Website Development</option>
+                    <option>Digital Marketing</option>
+                    <option>Career Guidance</option>
+                </select>
+
+                <textarea
+                name="message"
+                rows="4"
+                placeholder="Describe your requirements"></textarea>
+
+                <button type="submit">
+                    Claim My Free Consultation
+                </button>
+
+            </form>
+
+            <div id="message"></div>
+
+        </div>
+
+    </div>
+</div>
+
+<section class="benefits">
+
+    <h2>Why Clients Choose Us</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Expert Advice</h3>
+            <p>Industry professionals with proven experience.</p>
+        </div>
+
+        <div class="card">
+            <h3>Customized Solutions</h3>
+            <p>Recommendations tailored for your goals.</p>
+        </div>
+
+        <div class="card">
+            <h3>Fast Response</h3>
+            <p>We'll contact you within 24 hours.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+© 2026 Your Company. All Rights Reserved.
+</footer>
+
+<script>
+
+const scriptURL =
+"https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec";
+
+document
+.getElementById('consultationForm')
+.addEventListener('submit', async function(e){
+
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    await fetch(scriptURL,{
+        method:'POST',
+        body:formData,
+        mode:'no-cors'
+    });
+
+    document.getElementById('message').innerHTML =
+    "✅ Thank you! Your consultation request has been submitted.";
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
