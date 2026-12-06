@@ -1,212 +1,134 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<link rel="stylesheet" href="styles.css">    
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Page</title>
 <style>
-#myHeader {
-  background-color: lightblue;
-  color: black;
-  padding: 40px;
-  width:50;
-  height:auto;
-  text-align: center;
-}
-table, tr, td {
-  border:1px solid rgb(125, 6, 215);
-} 
-div {
-  width:300px;
-  margin:auto;
-}
-* {box-sizing: border-box;}
-body {font-family: Arial, Helvetica, sans-serif;}
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, sans-serif;
+    }
 
-/* header */
-header {
-  background-color: #666;
-  padding: 20px;
-  text-align: center;
-  color: white;
-}
+    body{
+        background:#f4f4f4;
+    }
 
-header h1 {
-  font-size: 2.5rem;
-}
+    nav{
+        background:#333;
+        color:white;
+        padding:15px 50px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+    }
 
-/* Container for flexboxes */
-section {
-  display: flex;
-}
+    nav ul{
+        list-style:none;
+        display:flex;
+        gap:20px;
+    }
 
-/* navigation menu */
-nav {
-  flex: 100;
-  background-color: #ccc;
-  padding: 150px;
-  align-items: left;
-}
+    nav a{
+        color:white;
+        text-decoration:none;
+    }
 
-/* Style list inside nav menu */
-nav ul {
-  list-style-type: none;
-  padding: 100;
-}
+    .hero{
+        height:90vh;
+        display:flex;
+        flex-direction:column;
+        justify-content:center;
+        align-items:center;
+        text-align:center;
+        background:linear-gradient(to right, #4facfe, #00f2fe);
+        color:white;
+    }
 
-/* Style the content */
-article {
-  flex: 4;
-  background-color: #f1f1f1;
-  padding: 100px;
-}
+    .hero h1{
+        font-size:3rem;
+        margin-bottom:15px;
+    }
 
-article h2 {
-  font-size: 2rem;
-}
+    .hero p{
+        font-size:1.2rem;
+        margin-bottom:20px;
+    }
 
-/* Style the footer */
-footer {
-  background-color: #888;
-  padding: 10px;
-  text-align: center;
-  color: white;
-}
+    .btn{
+        background:white;
+        color:#333;
+        padding:12px 25px;
+        text-decoration:none;
+        border-radius:5px;
+        font-weight:bold;
+    }
 
-.container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    padding: 20px;
-}
+    .features{
+        padding:60px 20px;
+        display:flex;
+        justify-content:center;
+        gap:20px;
+        flex-wrap:wrap;
+    }
 
-.card {
-    background-color: #0ab1db;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    padding: 30px;
-     
-}
-.nxt {width: 500px;
-height: 350px;
-background-color:#0ab1db;
-position:absolute;
-top:50%;
-}
+    .card{
+        background:white;
+        padding:25px;
+        width:300px;
+        border-radius:10px;
+        box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        text-align:center;
+    }
 
-
-
+    footer{
+        background:#333;
+        color:white;
+        text-align:center;
+        padding:15px;
+    }
 </style>
 </head>
 <body>
-    <header>all information is here</header>
 
-<h2>ODISHA KUI</h2>
-<p>Use CSS to style an element with the id "myHeader":</p>
-
-<h1 id="myHeader">ODISHA KUI</h1>
-<table>
-     <tr>
-    <th style="color: rgb(125, 6, 215);
-    font-size: 100px;
-    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    text-align: left;
-    line-height: 1.8;
-    margin-bottom: 20px;
-    ">Village</th>
-    <th>Contact</th>
-    <th>name</th>
-  </tr>
-  <tr>
-    <td>dumaguda</td>
-    <td>9348005093</td>
-    <td>surendra</td>
-  </tr>
-  <tr>
-    <td>dumaguda</td>
-    <td>8790567690</td>
-    <td>alfan</td>
-  </tr>
-</table>
-<div>
-    <h2 style="font-size: 100px;">details</h2>
-
-    <header><h1>Cities</h1></header>
-
-<section>
-  <nav>
+<nav>
+    <h2>My Website</h2>
     <ul>
-      <li><a href="#">London</a></li>
-      <li><a href="#">Paris</a></li>
-      <li><a href="#">Tokyo</a></li>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
     </ul>
-  </nav>
-  
-  <article>
-    <h2>London</h2>
-    <p>London is the capital city of England. It is the most populous city in the  United Kingdom.
-    <p>Standing on the River Thames, London has been a major settlement for two millennia, its history going back to its founding by the Romans, who named it Londinium.</p>
-  </article>
+</nav>
+
+<section class="hero">
+    <h1>Welcome to My Website</h1>
+    <p>Create amazing experiences with modern web design.</p>
+    <a href="#" class="btn">Get Started</a>
 </section>
 
-<footer><p>© 2026 W3Schools,A copyright is a type of intellectual property that gives its owner the exclusive legal right to copy, distribute, adapt, display, and perform a creative work, usually for a limited time.[1][2][3][4][5] The creative work may be in a literary, artistic, educational, or musical form. Copyright is intended to protect the original expression of an idea in the form of a creative work, but not the idea itself.[6][7][8] A copyright is subject to limitations based on public interest considerations, such as the fair use doctrine in the United States and fair dealing doctrine in the United Kingdom.</p></footer>
-
-
-</div>
-<div class="container">
+<section class="features">
     <div class="card">
-        <h2>people</h2>
-        <p>our community</p>
+        <h3>Fast</h3>
+        <p>Optimized for performance and speed.</p>
     </div>
 
-    <div class="container">
     <div class="card">
-        <h2>people</h2>
-        <p>our community</p>
+        <h3>Responsive</h3>
+        <p>Works perfectly on mobile, tablet, and desktop.</p>
     </div>
 
-    <div class="container">
     <div class="card">
-        <h2>people</h2>
-        <p>our community</p>
+        <h3>Modern</h3>
+        <p>Clean design with the latest web technologies.</p>
     </div>
+</section>
 
-    <div class="container">
-    <div class="card">
-        <h2>people</h2>
-        <p>our community</p>
-    </div>
-
-    <div class="container">
-    <div class="card">
-        <h2>people</h2>
-        <p>our community</p>
-    </div>
-</div>
-<div>kui cricket association</div>
-
-<h1>The datalist element</h1>
-
-<form action="/action_page.php" method="get">
-  <label for="browser">Choose your browser from the list:</label>
-  <input list="browsers" name="browser" id="browser">
-  <datalist id="browsers">
-    <option value="Edge">
-    <option value="Firefox">
-    <option value="Chrome">
-    <option value="Opera">
-    <option value="Safari">
-  </datalist>
-  <input type="submit">
-</form>
-
-<p><strong>Note:</strong> The datalist tag is not supported in Safari 12.0 (or earlier).</p>
-<h>new rule</h>
-
-<h2 class="card">lets learn to align text</h2>
-
+<footer>
+    <p>&copy; 2026 My Website. All Rights Reserved.</p>
+</footer>
 
 </body>
 </html>
-
-

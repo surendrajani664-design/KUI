@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Upload Page</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f5f5f5;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#333;
+}
+
+.upload-box{
+    background:#fff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+button{
+    background:#007bff;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.posts{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.post{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+img,video,audio{
+    width:100%;
+    margin-top:10px;
+    border-radius:8px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>Media Sharing Platform</h1>
+
+<div class="upload-box">
+    <input type="text" id="title" placeholder="Enter Title">
+
+    <input type="file" id="mediaFile" accept="image/*,video/*,audio/*">
+
+    <button onclick="uploadMedia()">Post Media</button>
+</div>
+
+<div class="posts" id="posts"></div>
+
+</div>
+
+<script>
+function uploadMedia(){
+
+    const title = document.getElementById("title").value;
+    const fileInput = document.getElementById("mediaFile");
+    const file = fileInput.files[0];
+
+    if(!file){
+        alert("Please select a file");
+        return;
+    }
+
+    const post = document.createElement("div");
+    post.className = "post";
+
+    const heading = document.createElement("h3");
+    heading.textContent = title || "Untitled";
+    post.appendChild(heading);
+
+    const url = URL.createObjectURL(file);
+
+    if(file.type.startsWith("image/")){
+        const img = document.createElement("img");
+        img.src = url;
+        post.appendChild(img);
+    }
+
+    else if(file.type.startsWith("video/")){
+        const video = document.createElement("video");
+        video.src = url;
+        video.controls = true;
+        post.appendChild(video);
+    }
+
+    else if(file.type.startsWith("audio/")){
+        const audio = document.createElement("audio");
+        audio.src = url;
+        audio.controls = true;
+        post.appendChild(audio);
+    }
+
+    document.getElementById("posts").prepend(post);
+
+    document.getElementById("title").value = "";
+    fileInput.value = "";
+}
+</script>
+
+</body>
+</html>
