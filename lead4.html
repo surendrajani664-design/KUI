@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Opportunities</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+.hero{
+    background:linear-gradient(135deg,#2563eb,#1e40af);
+    color:white;
+    text-align:center;
+    padding:70px 20px;
+}
+
+.hero h1{
+    font-size:48px;
+}
+
+.hero p{
+    margin-top:15px;
+    font-size:18px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:50px 20px;
+}
+
+.jobs{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:20px;
+    margin-bottom:40px;
+}
+
+.job-card{
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.job-card h3{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.form-box{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:#2563eb;
+    border:none;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+#message{
+    text-align:center;
+    margin-top:15px;
+    color:green;
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+    <h1>Join Our Team</h1>
+    <p>Explore exciting career opportunities and apply today.</p>
+</section>
+
+<div class="container">
+
+    <div class="jobs">
+
+        <div class="job-card">
+            <h3>Web Developer</h3>
+            <p>HTML, CSS, JavaScript, React</p>
+        </div>
+
+        <div class="job-card">
+            <h3>Digital Marketing Executive</h3>
+            <p>SEO, Social Media, Google Ads</p>
+        </div>
+
+        <div class="job-card">
+            <h3>Graphic Designer</h3>
+            <p>Photoshop, Illustrator, Canva</p>
+        </div>
+
+        <div class="job-card">
+            <h3>Data Entry Operator</h3>
+            <p>MS Excel, Google Sheets</p>
+        </div>
+
+        <div class="job-card">
+            <h3>Sales Executive</h3>
+            <p>Lead Generation & Client Handling</p>
+        </div>
+
+        <div class="job-card">
+            <h3>Customer Support</h3>
+            <p>Good Communication Skills</p>
+        </div>
+
+    </div>
+
+    <div class="form-box">
+
+        <h2>Apply Now</h2>
+
+        <form id="jobForm">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Full Name"
+                required>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Email Address"
+                required>
+
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Phone Number"
+                required>
+
+            <select name="job" required>
+                <option value="">Select Job Position</option>
+                <option>Web Developer</option>
+                <option>Digital Marketing Executive</option>
+                <option>Graphic Designer</option>
+                <option>Data Entry Operator</option>
+                <option>Sales Executive</option>
+                <option>Customer Support</option>
+            </select>
+
+            <select name="experience">
+                <option value="">Experience</option>
+                <option>Fresher</option>
+                <option>1-2 Years</option>
+                <option>3-5 Years</option>
+                <option>5+ Years</option>
+                <option>10+ years</option>
+            </select>
+
+            <textarea
+                name="message"
+                rows="4"
+                placeholder="Tell us about yourself"></textarea>
+
+            <button type="submit">
+                Submit Application
+            </button>
+
+        </form>
+
+        <div id="message"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+const scriptURL =
+"https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec";
+
+document.getElementById("jobForm")
+.addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    const formData = new FormData(this);
+
+    await fetch(scriptURL,{
+        method:"POST",
+        body:formData,
+        mode:"no-cors"
+    });
+
+    document.getElementById("message").innerHTML =
+    "✅ Application Submitted Successfully";
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
