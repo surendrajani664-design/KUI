@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -176,4 +177,184 @@ document.getElementById('leadForm')
 </script>
 
 </body>
+=======
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Request a Quote</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Segoe UI,sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+}
+
+.container{
+    max-width:1000px;
+    margin:50px auto;
+    display:flex;
+    background:#fff;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.left{
+    flex:1;
+    background:#2563eb;
+    color:white;
+    padding:50px;
+}
+
+.left h1{
+    font-size:40px;
+    margin-bottom:20px;
+}
+
+.left ul{
+    list-style:none;
+    padding:0;
+}
+
+.left li{
+    margin:15px 0;
+    font-size:18px;
+}
+
+.right{
+    flex:1;
+    padding:40px;
+}
+
+input, select, textarea{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+button{
+    width:100%;
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    padding:16px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1d4ed8;
+}
+
+#msg{
+    margin-top:15px;
+    color:green;
+    text-align:center;
+}
+
+@media(max-width:768px){
+    .container{
+        flex-direction:column;
+        margin:20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="left">
+        <h1>Get Your Free Business Strategy Session</h1>
+
+        <ul>
+            <li>✅ Free consultation</li>
+            <li>✅ Growth roadmap</li>
+            <li>✅ Marketing audit</li>
+            <li>✅ Custom proposal</li>
+        </ul>
+    </div>
+
+    <div class="right">
+
+        <h2>Request Your Quote</h2>
+
+        <form id="leadForm">
+
+            <input type="text" name="name" placeholder="Full Name" required>
+
+            <input type="email" name="email" placeholder="Email Address" required>
+
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+
+            <input type="text" name="company" placeholder="Company Name">
+
+            <select name="budget">
+                <option value="">Expected Budget</option>
+                <option>$500 - $1,000</option>
+                <option>$1,000 - $5,000</option>
+                <option>$5,000 - $10,000</option>
+                <option>$10,000+</option>
+            </select>
+
+            <textarea
+                name="message"
+                rows="4"
+                placeholder="Tell us about your project"></textarea>
+
+            <button type="submit">
+                Submit Request
+            </button>
+
+        </form>
+
+        <div id="msg"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+const scriptURL =
+"https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec";
+
+document.getElementById('leadForm')
+.addEventListener('submit', async function(e){
+
+    e.preventDefault();
+
+    const data = new FormData(this);
+
+    try{
+
+        await fetch(scriptURL,{
+            method:'POST',
+            body:data
+        });
+
+        document.getElementById('msg').innerHTML =
+        "✅ Thank you! We will contact you shortly.";
+
+        this.reset();
+
+    }catch(error){
+
+        document.getElementById('msg').innerHTML =
+        "❌ Error submitting form.";
+
+    }
+
+});
+
+</script>
+
+</body>
+>>>>>>> a29c84f3095b44e7b55c34dd95832f5f6dd3dd20
 </html>

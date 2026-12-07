@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 section {
     width : 100%;
     min-height : 300px;
@@ -11,4 +12,19 @@ section {
     width : 50%;
     padding : 10px;
     height : 300px; /* Should be removed. Only for demonstration */
+=======
+section {
+    width : 100%;
+    min-height : 300px;
+    padding :400px;
+    box-sizing : border-box;
+}
+
+.column {
+    float : left;
+    background-color :aqua;
+    width : 50%;
+    padding : 10px;
+    height : 300px; /* Should be removed. Only for demonstration */
+>>>>>>> a29c84f3095b44e7b55c34dd95832f5f6dd3dd20
 }

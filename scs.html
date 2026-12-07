@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 
 <style>
@@ -326,4 +327,334 @@ button:hover::before{
 
     </div>
 
+=======
+<!DOCTYPE html>
+
+<style>
+    /* Smooth Scrolling */
+html{
+    scroll-behavior:smooth;
+}
+
+/* Animated Background */
+body{
+    background:linear-gradient(
+        -45deg,
+        #2563eb,
+        #4f46e5,
+        #06b6d4,
+        #2563eb
+    );
+    background-size:400% 400%;
+    animation:bgMove 15s ease infinite;
+}
+
+@keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Glass Effect */
+.form-box,
+.job-card,
+.story{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,.2);
+    color:white;
+}
+
+/* 3D Card Hover */
+.job-card,
+.story,
+.card{
+    transition:all 0.5s ease;
+    transform-style:preserve-3d;
+}
+
+.job-card:hover,
+.story:hover,
+.card:hover{
+    transform:
+        perspective(1000px)
+        rotateX(8deg)
+        rotateY(-8deg)
+        translateY(-15px);
+
+    box-shadow:
+        0 30px 50px rgba(0,0,0,.3);
+}
+
+/* Form Hover */
+.form-box{
+    transition:.5s;
+}
+
+.form-box:hover{
+    transform:
+        perspective(1000px)
+        rotateX(5deg)
+        translateY(-10px);
+}
+
+/* Animated Button */
+button{
+    position:relative;
+    overflow:hidden;
+    transition:0.4s;
+}
+
+button:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(37,99,235,.5);
+}
+
+button::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255,255,255,.4),
+      transparent
+    );
+}
+
+button:hover::before{
+    left:100%;
+    transition:.8s;
+}
+
+/* Floating Effect */
+.hero h1{
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+/* Reveal Animation */
+.reveal{
+    opacity:0;
+    transform:translateY(60px);
+    transition:all 1s ease;
+}
+
+.reveal.active{
+    opacity:1;
+    transform:translateY(0);
+}
+
+
+</style>
+<section class="success-stories">
+
+    <h2>Success Stories That Changed The World</h2>
+    <p class="subtitle">
+        Every successful person started with a dream, faced challenges,
+        and refused to quit.
+    </p>
+
+    <div class="story">
+
+        <h3>🌟 Elon Musk</h3>
+
+        <p>
+            Elon Musk grew up in South Africa and was fascinated by
+            technology and science. He faced many failures while building
+            companies such as SpaceX and Tesla. Multiple rocket launches
+            failed and investors doubted his vision.
+        </p>
+
+        <p>
+            Instead of giving up, he invested his remaining money into
+            his businesses. Today, Tesla revolutionized electric vehicles
+            and SpaceX transformed private space exploration.
+        </p>
+
+        <blockquote>
+            "Failure is an option here. If things are not failing,
+            you are not innovating enough."
+        </blockquote>
+
+    </div>
+
+    <div class="story">
+
+        <h3>🌟 Oprah Winfrey</h3>
+
+        <p>
+            Oprah faced poverty and hardship during her childhood.
+            Many people doubted her potential. Despite challenges,
+            she worked hard and developed exceptional communication skills.
+        </p>
+
+        <p>
+            Through persistence and determination, she became one of
+            the most influential media personalities in the world and
+            inspired millions through television, books, and philanthropy.
+        </p>
+
+    </div>
+
+    <div class="story">
+
+        <h3>🌟 Jack Ma</h3>
+
+        <p>
+            Jack Ma faced numerous rejections. He applied for many jobs
+            and was rejected several times, including from KFC.
+        </p>
+
+        <p>
+            Instead of accepting defeat, he learned about the internet
+            and created Alibaba. His persistence transformed Alibaba into
+            one of the world's largest e-commerce companies.
+        </p>
+
+    </div>
+
+    <div class="story">
+
+        <h3>🌟 J.K. Rowling</h3>
+
+        <p>
+            Before becoming a famous author, J.K. Rowling struggled
+            financially and faced rejection from many publishers.
+        </p>
+
+        <p>
+            She continued writing her story despite setbacks.
+            Eventually, Harry Potter became one of the most successful
+            book series in history.
+        </p>
+
+    </div>
+
+    <div class="story">
+
+        <h3>🌟 Nelson Mandela</h3>
+
+        <p>
+            Nelson Mandela spent years fighting for equality and justice.
+            He endured imprisonment for decades but never abandoned
+            his vision of a united nation.
+        </p>
+
+        <p>
+            His leadership, forgiveness, and determination later made him
+            one of the most respected leaders in world history.
+        </p>
+
+    </div>
+
+    <div class="job-card reveal">
+
+        <h3>🌟 Steve Jobs</h3>
+
+        <p>
+            Steve Jobs was once removed from the company he helped create.
+            This setback was devastating but became a turning point in
+            his life.
+        </p>
+
+        <p>
+            He returned stronger, leading Apple to create revolutionary
+            products that changed technology forever.
+        </p>
+
+    </div>
+
+    <div class="story">
+
+        <h3>🌟 Warren Buffett</h3>
+
+        <p>
+            Warren Buffett developed an interest in business and investing
+            at a very young age. Through patience, discipline, and smart
+            investments, he became one of the world's most respected
+            investors.
+        </p>
+
+    </div>
+
+    <div class="story">
+
+        <h3>🌟 Colonel Sanders</h3>
+
+        <p>
+            The founder of KFC encountered repeated failures and financial
+            difficulties. His business idea was rejected hundreds of times.
+        </p>
+
+        <p>
+            He continued promoting his recipe until it succeeded,
+            proving that persistence can overcome tremendous obstacles.
+        </p>
+
+    </div>
+
+    <div class="story">
+
+        <h3>🌟 Thomas Edison</h3>
+
+        <p>
+            Thomas Edison conducted thousands of experiments before
+            successfully inventing practical electric lighting systems.
+        </p>
+
+        <p>
+            His story demonstrates that success often comes from learning
+            through repeated failures.
+        </p>
+
+    </div>
+
+    <div class="story">
+
+        <h3>🌟 Mahatma Gandhi</h3>
+
+        <p>
+            Gandhi showed the world that peaceful determination can bring
+            about extraordinary social change. His leadership inspired
+            millions and influenced civil rights movements globally.
+        </p>
+
+    </div>
+
+    <div class="story">
+
+        <h3>🌟 Your Story Starts Today</h3>
+
+        <p>
+            Every successful individual once stood exactly where you are
+            now. They had doubts, fears, challenges, and obstacles.
+        </p>
+
+        <p>
+            The difference was simple: they took action, continued learning,
+            and never quit.
+        </p>
+
+        <p>
+            Your future success begins with one decision, one opportunity,
+            and one step forward today.
+        </p>
+
+    </div>
+
+>>>>>>> a29c84f3095b44e7b55c34dd95832f5f6dd3dd20
 </section>
