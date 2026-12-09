@@ -1,2 +1,0 @@
-# KUI
-INFORM KUI

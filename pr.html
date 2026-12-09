@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EditHub | Video Editor Marketplace</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0b1120;
+color:white;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:#0f172a;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+color:#06b6d4;
+}
+
+.menu{
+display:flex;
+gap:25px;
+}
+
+.menu a{
+text-decoration:none;
+color:white;
+}
+
+.btn{
+padding:12px 25px;
+background:#06b6d4;
+color:#000;
+border-radius:30px;
+text-decoration:none;
+font-weight:600;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:120px 20px;
+}
+
+.hero h1{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.hero p{
+max-width:700px;
+margin:auto;
+color:#cbd5e1;
+}
+
+.hero-buttons{
+margin-top:30px;
+}
+
+.hero-buttons a{
+margin:10px;
+}
+
+/* SECTION */
+
+section{
+padding:90px 0;
+}
+
+.section-title{
+text-align:center;
+font-size:40px;
+margin-bottom:50px;
+color:#06b6d4;
+}
+
+/* CARDS */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:#111827;
+padding:25px;
+border-radius:20px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+/* PROJECT FORM */
+
+form{
+background:#111827;
+padding:30px;
+border-radius:20px;
+}
+
+form input,
+form textarea,
+form select{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:none;
+border-radius:10px;
+background:#1e293b;
+color:white;
+}
+
+form button{
+background:#06b6d4;
+padding:15px;
+border:none;
+width:100%;
+font-size:18px;
+font-weight:bold;
+border-radius:10px;
+cursor:pointer;
+}
+
+/* PROJECT CARD */
+
+.project{
+background:#111827;
+padding:25px;
+border-radius:20px;
+}
+
+.status{
+padding:5px 15px;
+border-radius:20px;
+font-size:12px;
+display:inline-block;
+margin-bottom:10px;
+}
+
+.open{
+background:#16a34a;
+}
+
+.progress{
+background:#f59e0b;
+}
+
+.complete{
+background:#2563eb;
+}
+
+.project h3{
+margin-bottom:15px;
+}
+
+.project button{
+margin-top:20px;
+padding:12px 20px;
+background:#06b6d4;
+border:none;
+border-radius:10px;
+font-weight:600;
+}
+
+/* EDITORS */
+
+.editor{
+text-align:center;
+}
+
+.editor img{
+width:120px;
+height:120px;
+border-radius:50%;
+margin-bottom:15px;
+}
+
+/* PAYMENT */
+
+.payment{
+background:#111827;
+text-align:center;
+padding:40px;
+border-radius:20px;
+}
+
+.qr{
+width:220px;
+margin:25px auto;
+background:white;
+padding:10px;
+}
+
+/* DASHBOARD */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.stat{
+background:#111827;
+padding:30px;
+border-radius:20px;
+text-align:center;
+}
+
+.stat h2{
+color:#06b6d4;
+}
+
+/* REVIEWS */
+
+.review{
+background:#111827;
+padding:20px;
+border-radius:20px;
+}
+
+/* CONTACT */
+
+.contact{
+text-align:center;
+}
+
+.contact p{
+margin:10px 0;
+}
+
+/* FOOTER */
+
+footer{
+background:#020617;
+padding:25px;
+text-align:center;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:40px;
+}
+
+.menu{
+display:none;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+EditHub
+</div>
+
+<div class="menu">
+<a href="#upload">Upload</a>
+<a href="#projects">Projects</a>
+<a href="#editors">Editors</a>
+<a href="#payment">Payment</a>
+<a href="#dashboard">Dashboard</a>
+</div>
+
+<a href="#" class="btn">
+Login
+</a>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div>
+
+<h1>
+Where Creative Editors Meet Real Projects
+</h1>
+
+<p>
+Upload projects, hire editors, receive payments and build your professional editing marketplace.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#upload" class="btn">
+Post Project
+</a>
+
+<a href="#projects" class="btn">
+Browse Projects
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PROJECT UPLOAD -->
+
+<section id="upload">
+
+<div class="container">
+
+<h2 class="section-title">
+Upload Project
+</h2>
+
+<form>
+
+<input type="text" placeholder="Project Title">
+
+<textarea placeholder="Project Description"></textarea>
+
+<input type="number" placeholder="Budget">
+
+<input type="date">
+
+<select>
+<option>YouTube Editing</option>
+<option>Reels Editing</option>
+<option>Podcast Editing</option>
+<option>Motion Graphics</option>
+</select>
+
+<input type="file">
+
+<button>
+Publish Project
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<div class="container">
+
+<h2 class="section-title">
+
+Available Projects
+
+</h2>
+
+<div class="grid">
+
+<div class="project">
+
+<span class="status open">
+Open
+</span>
+
+<h3>
+YouTube Documentary
+</h3>
+
+<p>
+Budget ₹5000
+</p>
+
+<p>
+Deadline 5 Days
+</p>
+
+<button>
+Request Access
+</button>
+
+</div>
+
+<div class="project">
+
+<span class="status progress">
+In Progress
+</span>
+
+<h3>
+Instagram Reels Pack
+</h3>
+
+<p>
+Budget ₹2500
+</p>
+
+<button>
+View
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- EDITORS -->
+
+<section id="editors">
+
+<div class="container">
+
+<h2 class="section-title">
+Top Editors
+</h2>
+
+<div class="grid">
+
+<div class="editor card">
+
+<img src="https://via.placeholder.com/120">
+
+<h3>Editor One</h3>
+
+<p>⭐ 4.9 Rating</p>
+
+</div>
+
+<div class="editor card">
+
+    <img src="https://via.placeholder.com/120">
+
+<h3>Editor Two</h3>
+
+<p>⭐ 4.8 Rating</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- PAYMENT -->
+
+<section id="payment">
+
+<div class="container">
+
+<h2 class="section-title">
+Payment Center
+</h2>
+
+<div class="payment">
+
+<h3>
+UPI / Razorpay Payments
+</h3>
+
+<img src="https://via.placeholder.com/220"
+class="qr">
+
+<p>
+UPI ID:
+edithub@upi
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard">
+
+<div class="container">
+
+<h2 class="section-title">
+Marketplace Stats
+</h2>
+
+<div class="stats">
+
+<div class="stat">
+<h2>250</h2>
+<p>Projects</p>
+</div>
+
+<div class="stat">
+<h2>145</h2>
+<p>Editors</p>
+</div>
+
+<div class="stat">
+<h2>75</h2>
+<p>Clients</p>
+</div>
+
+<div class="stat">
+<h2>₹2L+</h2>
+<p>Earnings</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- REVIEWS -->
+
+<section>
+
+<div class="container">
+
+<h2 class="section-title">
+Reviews
+</h2>
+
+<div class="grid">
+
+<div class="review">
+★★★★★
+<p>
+Amazing platform for editors.
+</p>
+</div>
+
+<div class="review">
+★★★★★
+<p>
+Found quality clients quickly.
+</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section>
+
+<div class="container contact">
+
+<h2 class="section-title">
+Contact
+</h2>
+
+<p>
+📧 support@edithub.com
+</p>
+
+<p>
+📱 +91 XXXXX XXXXX
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>
+© 2026 EditHub Marketplace
+</p>
+
+</footer>
+
+</body>
+</html>
