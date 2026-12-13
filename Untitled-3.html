@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYWEBSITE | Business Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="brand">
+            <div class="brand-icon">M</div>
+            <span>MYWEBSITE</span>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav>
+            <a href="#overview" class="nav-link active">▦ <span>Overview</span></a>
+            <a href="#analytics" class="nav-link">◫ <span>Analytics</span></a>
+            <a href="#services" class="nav-link">◇ <span>Services</span></a>
+            <a href="#customers" class="nav-link">♙ <span>Customers</span></a>
+            <a href="#contact" class="nav-link">✉ <span>Contact</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p class="menu-label">WORKSPACE</p>
+            <a href="#about" class="nav-link">⚙ <span>About us</span></a>
+            <div class="profile">
+                <div class="avatar">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Business Owner</small>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div class="top-left">
+                <button class="menu-toggle" id="menuToggle">☰</button>
+                <div>
+                    <h2>Business Overview</h2>
+                    <p>Welcome to your business workspace.</p>
+                </div>
+            </div>
+
+            <div class="top-right">
+                <span class="status"><i></i> System Online</span>
+                <div class="avatar">A</div>
+            </div>
+        </header>
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="section">
+            <div class="section-heading">
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p>Monitor your business performance.</p>
+                </div>
+                <button class="primary-btn" id="exportBtn">↓ Export CSV</button>
+            </div>
+
+            <!-- STAT CARDS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Revenue</span>
+                        <span class="stat-icon purple">₹</span>
+                    </div>
+                    <h2 id="revenue">₹2,45,000</h2>
+                    <p class="positive">↑ 12.5% <span>vs last month</span></p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Total Sales</span>
+                        <span class="stat-icon blue">▣</span>
+                    </div>
+                    <h2 id="sales">1,250</h2>
+                    <p class="positive">↑ 8.2% <span>vs last month</span></p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Customers</span>
+                        <span class="stat-icon cyan">♙</span>
+                    </div>
+                    <h2 id="customers">850</h2>
+                    <p class="positive">↑ 5.4% <span>vs last month</span></p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span>Orders</span>
+                        <span class="stat-icon orange">▤</span>
+                    </div>
+                    <h2 id="orders">320</h2>
+                    <p class="positive">↑ 10.1% <span>vs last month</span></p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analytics" class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Analytics & Performance</h2>
+                    <p>Track your sales and revenue.</p>
+                </div>
+                <span class="period">Last 7 months</span>
+            </div>
+
+            <div class="chart-grid">
+                <div class="panel revenue-panel">
+                    <h3>Revenue Analytics</h3>
+                    <p>Monthly revenue overview</p>
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Sales Distribution</h3>
+                    <p>Sales by category</p>
+                    <div class="chart-container">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Our Services</h2>
+                    <p>Solutions designed for business growth.</p>
+                </div>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">◈</div>
+                    <h3>Business Solutions</h3>
+                    <p>Professional solutions to improve your business operations.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">▥</div>
+                    <h3>Data Analytics</h3>
+                    <p>Understand your business data through interactive reports.</p>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">✦</div>
+                    <h3>Digital Services</h3>
+                    <p>Modern digital solutions for your business growth.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section id="customers" class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Customers</h2>
+                    <p>Your latest customer activity.</p>
+                </div>
+            </div>
+
+            <div class="panel table-panel">
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customerTable">
+                            <tr>
+                                <td>Rahul Sharma</td>
+                                <td>#ORD001</td>
+                                <td>12 Dec 2026</td>
+                                <td>₹5,000</td>
+                                <td><span class="tag completed">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>Priya Das</td>
+                                <td>#ORD002</td>
+                                <td>11 Dec 2026</td>
+                                <td>₹3,500</td>
+                                <td><span class="tag pending">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>Amit Kumar</td>
+                                <td>#ORD003</td>
+                                <td>10 Dec 2026</td>
+                                <td>₹8,000</td>
+                                <td><span class="tag completed">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section">
+            <div class="panel about-panel">
+                <div>
+                    <span class="eyebrow">ABOUT OUR BUSINESS</span>
+                    <h2>Building Better Business Experiences.</h2>
+                    <p>
+                        MYWEBSITE is a business platform designed to provide
+                        modern digital solutions, business insights and
+                        performance analytics.
+                    </p>
+                </div>
+                <div class="about-mark">M</div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="section">
+            <div class="section-heading">
+                <div>
+                    <h2>Contact Us</h2>
+                    <p>Have a question? Send us a message.</p>
+                </div>
+            </div>
+
+            <form id="contactForm" class="panel contact-form">
+                <label for="name">Your Name</label>
+                <input type="text" id="name" placeholder="Enter your name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email" required>
+
+                <label for="message">Message</label>
+                <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+
+                <button type="submit" class="primary-btn">Send Message →</button>
+                <p id="formMessage"></p>
+            </form>
+        </section>
+
+        <footer>
+            <p>© 2026 MYWEBSITE. All rights reserved.</p>
+            <p>Designed for business growth.</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
