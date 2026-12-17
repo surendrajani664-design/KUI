@@ -3,99 +3,364 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Home Page</title>
+<title>Home | My Website</title>
+
 <style>
-    *{
-        margin:0;
-        padding:0;
-        box-sizing:border-box;
-        font-family:Arial, sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8faff;
+    color: #1e293b;
+}
+
+/* NAVBAR */
+
+nav {
+    background: rgba(15, 23, 42, 0.97);
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #38bdf8;
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    border: 0;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 90vh;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #0f172a, #2563eb, #06b6d4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: fadeUp 1s ease;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 65px);
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.hero h1 span {
+    color: #67e8f9;
+}
+
+.hero p {
+    font-size: 19px;
+    line-height: 1.8;
+    margin-bottom: 35px;
+    color: #e2e8f0;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    background: white;
+    color: #2563eb;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #67e8f9;
+    transform: translateY(-5px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-outline:hover {
+    color: #0f172a;
+}
+
+/* FEATURES SECTION */
+
+.features-section {
+    padding: 90px 7%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: #64748b;
+    margin-bottom: 50px;
+    line-height: 1.7;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 40px 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.07);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(37,99,235,0.15);
+}
+
+.card-icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+/* MISSION SECTION */
+
+.mission {
+    padding: 90px 7%;
+    background: #eaf2ff;
+    text-align: center;
+}
+
+.mission h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.mission p {
+    max-width: 720px;
+    margin: 0 auto 30px;
+    color: #475569;
+    line-height: 1.9;
+}
+
+.mission .btn {
+    background: #2563eb;
+    color: white;
+}
+
+.mission .btn:hover {
+    background: #1d4ed8;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0f172a;
+    color: white;
+    padding: 50px 7% 20px;
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: #38bdf8;
+}
+
+.copyright {
+    border-top: 1px solid #334155;
+    padding-top: 20px;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
     }
 
-    body{
-        background:#f4f4f4;
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    nav {
+        padding: 18px 5%;
     }
 
-    nav{
-        background:#333;
-        color:white;
-        padding:15px 50px;
-        display:flex;
-        justify-content:space-between;
-        align-items:center;
+    .menu-btn {
+        display: block;
     }
 
-    nav ul{
-        list-style:none;
-        display:flex;
-        gap:20px;
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #0f172a;
+        flex-direction: column;
+        text-align: center;
+        gap: 0;
+        padding: 10px 0;
     }
 
-    nav a{
-        color:white;
-        text-decoration:none;
+    .nav-links.active {
+        display: flex;
     }
 
-    .hero{
-        height:90vh;
-        display:flex;
-        flex-direction:column;
-        justify-content:center;
-        align-items:center;
-        text-align:center;
-        background:linear-gradient(to right, #4facfe, #00f2fe);
-        color:white;
+    .nav-links li {
+        padding: 15px;
     }
 
-    .hero h1{
-        font-size:3rem;
-        margin-bottom:15px;
+    .hero {
+        min-height: 80vh;
+        padding: 80px 20px;
     }
 
-    .hero p{
-        font-size:1.2rem;
-        margin-bottom:20px;
+    .hero h1 {
+        font-size: 36px;
     }
 
-    .btn{
-        background:white;
-        color:#333;
-        padding:12px 25px;
-        text-decoration:none;
-        border-radius:5px;
-        font-weight:bold;
+    .hero p {
+        font-size: 16px;
     }
 
-    .features{
-        padding:60px 20px;
-        display:flex;
-        justify-content:center;
-        gap:20px;
-        flex-wrap:wrap;
+    .features {
+        grid-template-columns: 1fr;
     }
 
-    .card{
-        background:white;
-        padding:25px;
-        width:300px;
-        border-radius:10px;
-        box-shadow:0 2px 10px rgba(0,0,0,0.1);
-        text-align:center;
+    .features-section,
+    .mission {
+        padding: 65px 20px;
     }
 
-    footer{
-        background:#333;
-        color:white;
-        text-align:center;
-        padding:15px;
+    .section-title,
+    .mission h2 {
+        font-size: 28px;
     }
+
+    .card {
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+}
 </style>
 </head>
+
 <body>
 
+<!-- NAVIGATION -->
+
 <nav>
-    <h2>My Website</h2>
-    <ul>
+    <div class="logo">My<span>Website</span></div>
+
+    <button
+        class="menu-btn"
+        id="menuBtn"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="navLinks"
+    >☰</button>
+
+    <ul class="nav-links" id="navLinks">
         <li><a href="home.html">Home</a></li>
         <li><a href="aboutus.html">About</a></li>
         <li><a href="service.html">Services</a></li>
@@ -103,32 +368,152 @@
     </ul>
 </nav>
 
+<!-- HERO -->
+
 <section class="hero">
-    <h1>Welcome to My Website</h1>
-    <p>Create amazing experiences with modern web design.</p>
-    <a href="ourmission.html" class="btn">our mission</a>
+    <div class="hero-content">
+
+        <h1>
+            Welcome to <span>My Website</span>
+        </h1>
+
+        <p>
+            Discover new opportunities, learn valuable skills
+            and build a better future with modern digital experiences.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="ourmission.html" class="btn">
+                Explore Our Mission
+            </a>
+
+            <a href="#features" class="btn btn-outline">
+                Learn More
+            </a>
+        </div>
+
+    </div>
 </section>
 
-<section class="features">
-    <div class="card">
-        <h3>Fast</h3>
-        <p>Optimized for performance and speed.</p>
-    </div>
+<!-- FEATURES -->
 
-    <div class="card">
-        <h3>Responsive</h3>
-        <p>Works perfectly on mobile, tablet, and desktop.</p>
-    </div>
+<section class="features-section" id="features">
 
-    <div class="card">
-        <h3>Modern</h3>
-        <p>Clean design with the latest web technologies.</p>
+    <h2 class="section-title">Why Choose Us?</h2>
+
+    <p class="section-description">
+        We provide modern solutions designed for everyone.
+    </p>
+
+    <div class="features">
+
+        <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Fast Performance</h3>
+            <p>
+                Enjoy a fast and optimized website
+                designed for a smooth browsing experience.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>Fully Responsive</h3>
+            <p>
+                Our website adapts beautifully to
+                smartphones, tablets and desktop screens.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🚀</div>
+            <h3>Modern Experience</h3>
+            <p>
+                Explore clean layouts, interactive elements
+                and a modern user-friendly interface.
+            </p>
+        </div>
+
     </div>
 </section>
+
+<!-- MISSION -->
+
+<section class="mission">
+
+    <h2>Our Mission</h2>
+
+    <p>
+        Our mission is to help people discover valuable
+        skills, explore their creativity and unlock
+        opportunities for personal and professional growth.
+
+        We believe everyone deserves access to knowledge,
+        learning resources and tools that can help
+        build a successful future.
+    </p>
+
+    <a href="ourmission.html" class="btn">
+        Discover Our Mission →
+    </a>
+
+</section>
+
+<!-- FOOTER -->
 
 <footer>
-    <p>&copy; 2026 My Website. All Rights Reserved.</p>
+
+    <h2>My Website</h2>
+
+    <div class="footer-links">
+        <a href="home.html">Home</a>
+        <a href="aboutus.html">About</a>
+        <a href="service.html">Services</a>
+        <a href="ourmission.html">Our Mission</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <p class="copyright">
+        © 2026 My Website. All Rights Reserved.
+    </p>
+
 </footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+
+    const isOpen = navLinks.classList.toggle("active");
+
+    menuBtn.setAttribute("aria-expanded", String(isOpen));
+    menuBtn.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("active");
+        menuBtn.textContent = "☰";
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.setAttribute("aria-label", "Open navigation menu");
+
+    });
+
+});
+
+</script>
 
 </body>
 </html>
